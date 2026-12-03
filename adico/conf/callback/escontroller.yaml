@@ -1,0 +1,44 @@
+# ESC controller defaults. The paper runners (adico/run_tasks/paper_exp/) start
+# from this file and override several of these.
+#
+# Time is counted in ESC updates: one update per evaluation, so sampling_period = 1
+# and every frequency below is in rad/update.
+# Classical ESC needs both filter cutoffs below the dither frequency
+# (high_pass_cutoff < dither_frequency and low_pass_cutoff < dither_frequency).
+# For values derived from these rules, see adico/run_tasks/esc_sweep.py.
+esc_controller:
+  control_group: "agents"
+  initial_snd: 0.0
+
+  # Perturbation
+  dither_magnitude: 0.1       # amplitude a (SND units)
+  dither_frequency: 0.3       # omega (rad/update)
+
+  # Filters (rad/update)
+  high_pass_cutoff: 0.95      # above dither_frequency; kept as-is so old runs reproduce
+  low_pass_cutoff: 0.01
+
+  # Integrator
+  integrator_gain: -0.1       # negative: ESC minimises cost = -reward
+  sampling_period: 1.0
+
+  # Output bounds
+  min_snd: 0.0
+  max_snd: 3.0
+
+  # Action loss
+  use_action_loss: true
+  action_loss_lr: 0.001
+
+  # simple_tag only
+  simple_tag_freeze_policy: false
+  simple_tag_freeze_policy_after_frames: 1000000
+
+  # ESC v2 options (all off = original controller). See esc_sweep.py.
+  # objective: discounted_return   # sum_return | mean_return | discounted_return
+  # objective_gamma: 0.99
+  # align_phase: true
+  # keep_dither_in_bounds: true
+  # normalize_cost: true
+  # norm_beta: 0.9
+  # max_step: 0.03

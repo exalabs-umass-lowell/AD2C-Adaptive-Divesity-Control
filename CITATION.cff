@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: If you use this software, please cite the ADiCo paper below, and the DiCo paper it builds on.
+title: "ADiCo: Adaptive Diversity Control via Extremum Seeking Control"
+type: software
+license: MIT
+repository-code: https://github.com/Svar7769/adaptive-diversity-control
+url: https://svar7769.github.io/adico/
+authors:
+  - family-names: Patel
+    given-names: Svar Rajankumar
+    affiliation: University of Massachusetts Lowell
+  - family-names: Jerath
+    given-names: Kshitij
+    affiliation: University of Massachusetts Lowell
+preferred-citation:
+  type: article
+  title: "Optimizing Team Behavior via Extremum-seeking Control in Multi-agent Reinforcement Learning"
+  authors:
+    - family-names: Patel
+      given-names: Svar Rajankumar
+    - family-names: Jerath
+      given-names: Kshitij
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2610.18808"
+  url: https://arxiv.org/abs/2610.18808
+references:
+  - type: conference-paper
+    title: "Controlling Behavioral Diversity in Multi-Agent Reinforcement Learning"
+    authors:
+      - family-names: Bettini
+        given-names: Matteo
+      - family-names: Kortvelesy
+        given-names: Ryan
+      - family-names: Prorok
+        given-names: Amanda
+    collection-title: Forty-first International Conference on Machine Learning
+    year: 2024
